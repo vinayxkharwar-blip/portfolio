@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinay Kharwar — AI &amp; Full Stack Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Vinay Kharwar, an Information Technology Engineering student in Mumbai specializing in Artificial Intelligence and Full Stack Development."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-size='28' font-weight='700' fill='%23ffffff'%3EVK%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Apply saved or system theme before first paint to prevent FOUC -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js-enabled');
+      try {
+        var saved = localStorage.getItem('vk-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @keyframes blink-caret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: -0.15em;
+      background-color: currentColor;
+      animation: blink-caret 0.9s step-end infinite;
+    }
+
+    .js-enabled .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+
+    .js-enabled .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .typing-cursor {
+        animation: none !important;
+      }
+      .js-enabled .reveal,
+      .js-enabled .reveal.is-visible {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-accent-600 selection:text-white transition-colors duration-200">
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accent-600 focus:text-white focus:font-semibold focus:shadow-lg"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a
+        href="#hero"
+        class="inline-flex items-center gap-2.5 font-bold text-slate-900 dark:text-white tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 dark:focus-visible:ring-accent-400 rounded-lg"
+      >
+        <span class="relative w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-accent-600 dark:bg-accent-500 text-white text-sm font-extrabold grid place-items-center">
+          <img
+            id="nav-logo-img"
+            src="logo.jpg"
+            alt="Vinay Kharwar logo"
+            class="w-full h-full object-cover object-top rounded-lg"
+          />
+          <span id="nav-logo-fallback" class="hidden" aria-hidden="true">VK</span>
+        </span>
+        <span>Vinay Kharwar</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:block">
+        <ul id="desktop-nav" class="flex items-center gap-1 text-sm font-medium">
+          <li><a data-nav-link href="#hero" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">Home</a></li>
+          <li><a data-nav-link href="#about" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">About</a></li>
+          <li><a data-nav-link href="#skills" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">Skills</a></li>
+          <li><a data-nav-link href="#experience" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">Experience</a></li>
+          <li><a data-nav-link href="#projects" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">Projects</a></li>
+          <li><a data-nav-link href="#education" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">Education</a></li>
+          <li><a data-nav-link href="#contact" class="nav-link px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          class="w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 grid place-items-center transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+        >
+          <svg id="icon-sun" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="md:hidden w-10 h-10 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 grid place-items-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+        >
+          <svg id="icon-menu" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 shadow-lg">
+      <ul class="flex flex-col gap-1 text-sm font-medium">
+        <li><a data-nav-link href="#hero" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">Home</a></li>
+        <li><a data-nav-link href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">About</a></li>
+        <li><a data-nav-link href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">Skills</a></li>
+        <li><a data-nav-link href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">Experience</a></li>
+        <li><a data-nav-link href="#projects" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">Projects</a></li>
+        <li><a data-nav-link href="#education" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">Education</a></li>
+        <li><a data-nav-link href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/10 hover:text-accent-600 dark:hover:text-accent-400">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section id="hero" class="relative overflow-hidden scroll-mt-20 border-b border-slate-200 dark:border-slate-800/80">
+      <!-- Blurred Gradient Background Accents -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-accent-400/20 dark:bg-accent-500/15 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-accent-600/15 dark:bg-accent-400/10 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 text-sm font-semibold mb-6 border border-accent-200/70 dark:border-accent-500/25">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>Mumbai, Maharashtra</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+          Vinay Kharwar
+        </h1>
+
+        <p class="text-xl sm:text-2xl font-semibold text-accent-700 dark:text-accent-400 min-h-[2rem] mb-6">
+          <span id="typed-role">Full Stack Developer</span><span id="typed-cursor" class="typing-cursor" aria-hidden="true"></span>
+        </p>
+
+        <p class="max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+          Information Technology Engineering student experienced in building AI-powered applications and security automation tools—with a proven ability to design, build, and deploy end-to-end technical solutions.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a
+            href="#projects"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 text-white dark:text-slate-950 font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-600"
+          >
+            <span>View Projects</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-600"
+          >
+            Get in Touch
+          </a>
+
+          <!-- PLACEHOLDER (Optional): Uncomment and set href to your hosted resume PDF URL if desired
+          <a
+            href="YOUR_RESUME_PDF_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 font-semibold text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5"
+          >
+            Resume (Add URL)
+          </a>
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About -->
+    <section id="about" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-700 dark:text-accent-400 mb-2">About</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Professional Summary</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+          <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+              Information Technology Engineering student with a strong foundation in Artificial Intelligence and Full Stack Development. Experienced in building AI-powered applications and security automation tools. Proficient in Python, JavaScript, SQL, Docker, and Linux, with a proven ability to design, build, and deploy end-to-end technical solutions.
+            </p>
+          </div>
+
+          <aside aria-label="Quick details" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+            <dl class="space-y-4">
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Location</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white mt-0.5">Mumbai, Maharashtra</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Degree</dt>
+                <dd class="font-semibold text-slate-900 dark:text-white mt-0.5">B.E., Information Technology (2023 – 2027)</dd>
+              </div>
+              <div>
+                <dt class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</dt>
+                <dd class="mt-0.5">
+                  <a href="mailto:vinayxkharwar@gmail.com" class="font-semibold text-accent-700 dark:text-accent-400 hover:underline break-all">
+                    vinayxkharwar@gmail.com
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills -->
+    <section id="skills" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-700 dark:text-accent-400 mb-2">Skills</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Core Skills</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-4">Languages</h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Python</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">JavaScript</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">HTML</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">CSS</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">SQL</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-4">Databases</h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">MySQL</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">MongoDB</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-4">Tools</h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Git</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">GitHub</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Docker</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">VS Code</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Vercel</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Render</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1">
+            <h3 class="font-bold text-slate-900 dark:text-white mb-4">Soft Skills</h3>
+            <ul class="flex flex-wrap gap-2">
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Problem Solving</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Team Collaboration</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Adaptability</li>
+              <li class="px-3 py-1 rounded-full text-sm font-medium bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200">Self-Learning</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Experience -->
+    <section id="experience" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-700 dark:text-accent-400 mb-2">Experience</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Work Experience</h2>
+
+        <div class="space-y-5">
+          <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1">
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Software Testing Intern</h3>
+                <p class="font-semibold text-accent-700 dark:text-accent-400">Elite Forums</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+                Jan 2024 – Jun 2024
+              </span>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300">
+              <li>Performed manual testing and documented test cases for web applications.</li>
+              <li>Identified functional bugs and usability issues.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projects -->
+    <section id="projects" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-700 dark:text-accent-400 mb-2">Projects</span>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Featured Projects</h2>
+          </div>
+
+          <!-- Project Category Filter Buttons -->
+          <div role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+              class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-accent-600 text-white dark:bg-accent-500 dark:text-slate-950 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-filter="ai"
+              aria-pressed="false"
+              class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+            >
+              AI &amp; Speech
+            </button>
+            <button
+              type="button"
+              data-filter="fullstack"
+              aria-pressed="false"
+              class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+            >
+              Full Stack
+            </button>
+            <button
+              type="button"
+              data-filter="typescript-sql"
+              aria-pressed="false"
+              class="filter-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+            >
+              TypeScript &amp; SQL
+            </button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article
+            data-categories="ai fullstack"
+            class="project-card flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm hover:shadow-lg hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1"
+          >
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5">
+                AI Interview Preparation Platform
+              </h3>
+              <p class="inline-block px-2.5 py-1 rounded-md text-xs sm:text-sm font-semibold bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 mb-4">
+                OpenAI API &middot; Whisper API &middot; JWT &middot; MERN &middot; MongoDB
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <li><strong class="text-slate-900 dark:text-white">Situation/Task:</strong> Candidates preparing for interviews often lack personalized, on-demand practice with objective feedback on their answers.</li>
+                <li><strong class="text-slate-900 dark:text-white">Action:</strong> Built a full-stack MERN platform enabling resume upload and integrated OpenAI API to generate context-aware, role-specific questions with rubric-based scoring, alongside OpenAI Whisper API for real-time speech-to-text transcription of spoken answers.</li>
+                <li><strong class="text-slate-900 dark:text-white">Result:</strong> Delivered instant AI-scored feedback with a personalized improvement plan and a MongoDB analytics dashboard tracking score trends over time; secured user sessions with JWT authentication and deployed the app live (frontend on Vercel, backend on Render).</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <a
+                href="https://ai-interview-preparation-platform-two.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 text-white dark:text-slate-950 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>Live Demo</span>
+              </a>
+
+              <!-- PLACEHOLDER: Currently points to GitHub profile; replace href with the direct repository URL -->
+              <a
+                href="https://github.com/vinayxkharwar-blip"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub profile link (placeholder: replace with direct repository URL)"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub (Profile &middot; Add Repo URL)</span>
+              </a>
+            </div>
+          </article>
+
+          <article
+            data-categories="fullstack typescript-sql"
+            class="project-card flex flex-col justify-between gap-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-sm hover:shadow-lg hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1"
+          >
+            <div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2.5">
+                FitSnapAI: Fitness &amp; Nutrition Platform
+              </h3>
+              <p class="inline-block px-2.5 py-1 rounded-md text-xs sm:text-sm font-semibold bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 mb-4">
+                React &middot; TypeScript &middot; Node.js &middot; Express.js &middot; MySQL
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                <li><strong class="text-slate-900 dark:text-white">Situation/Task:</strong> Users tracking fitness goals need one place to plan workouts, monitor nutrition, and follow overall health trends instead of juggling multiple apps.</li>
+                <li><strong class="text-slate-900 dark:text-white">Action:</strong> Developed a full-stack platform with React and TypeScript on the frontend and secure, optimized REST APIs on Node.js/Express.js backed by MySQL, covering workout planning, meal logging, hydration, and sleep tracking.</li>
+                <li><strong class="text-slate-900 dark:text-white">Result:</strong> Enabled users to view progress analytics and receive personalized recommendations, consolidating fitness, nutrition, and health monitoring into a single reliable platform.</li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <a
+                href="https://my-fitness-app-azure-nu.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 text-white dark:text-slate-950 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                <span>Live Demo</span>
+              </a>
+
+              <!-- PLACEHOLDER: Currently points to GitHub profile; replace href with the direct repository URL -->
+              <a
+                href="https://github.com/vinayxkharwar-blip"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="GitHub profile link (placeholder: replace with direct repository URL)"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub (Profile &middot; Add Repo URL)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Education and Achievements -->
+    <section id="education" class="scroll-mt-20 py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-700 dark:text-accent-400 mb-2">Background</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8">Education &amp; Achievements</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+          <article class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-1">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1.5">B.E., Information Technology</h3>
+            <p class="text-slate-600 dark:text-slate-300 font-medium mb-4">
+              Shree L. R. Tiwari College of Engineering, University of Mumbai
+            </p>
+            <span class="inline-block px-3 py-1 rounded-full text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+              2023 – 2027
+            </span>
+          </article>
+
+          <article class="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-1">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Certifications &amp; Achievements</h3>
+            <ul class="list-disc pl-5 space-y-2.5 text-slate-600 dark:text-slate-300">
+              <li><strong class="text-slate-900 dark:text-white">Winner</strong> &ndash; College Idea Pitching Competition</li>
+              <li><strong class="text-slate-900 dark:text-white">Agentic AI Hackathon &ndash; Runner-Up (2nd Place), 2025:</strong> Built a Crypto Trading Insight AI Agent using n8n, delivering live market analysis for a user-entered coin in one click.</li>
+              <li><strong class="text-slate-900 dark:text-white">Software Engineering Job Simulation</strong> &ndash; Accenture, Forage (December 2024)</li>
+              <li><strong class="text-slate-900 dark:text-white">Data Analytics Job Simulation</strong> &ndash; Deloitte, Forage (March 2025)</li>
+              <li><strong class="text-slate-900 dark:text-white">AI For All (AI Appreciate)</strong> &ndash; Intel &amp; CBSE (July 2025)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact -->
+    <section id="contact" class="scroll-mt-20 py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-accent-700 dark:text-accent-400 mb-2">Contact</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">Get in Touch</h2>
+        <p class="text-slate-600 dark:text-slate-300 max-w-xl mb-8">
+          Based in Mumbai, Maharashtra. Reach out directly via email or phone, or connect on LinkedIn and GitHub.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="min-w-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between gap-3">
+            <a href="mailto:vinayxkharwar@gmail.com" class="min-w-0 flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600 rounded-lg">
+              <span class="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 grid place-items-center shrink-0" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Email</span>
+                <span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 break-all">vinayxkharwar@gmail.com</span>
+              </span>
+            </a>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button
+                id="copy-email-btn"
+                type="button"
+                data-email="vinayxkharwar@gmail.com"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-accent-50 dark:hover:bg-accent-500/15 hover:text-accent-700 dark:hover:text-accent-400 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+              >
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span id="copy-email-label">Copy email</span>
+              </button>
+              <span id="copy-email-status" role="status" aria-live="polite" class="text-xs font-semibold text-accent-700 dark:text-accent-400"></span>
+            </div>
+          </div>
+
+          <a
+            href="tel:+919136714576"
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1 flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+          >
+            <span class="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 grid place-items-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Phone</span>
+              <span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400">+91 9136714576</span>
+            </span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/vinay-kharwar-2b2706291/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1 flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+          >
+            <span class="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 grid place-items-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">LinkedIn</span>
+              <span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 truncate">vinay-kharwar</span>
+            </span>
+          </a>
+
+          <a
+            href="https://github.com/vinayxkharwar-blip"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm hover:shadow-md hover:border-accent-400/70 transition-all duration-200 hover:-translate-y-1 flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-600"
+          >
+            <span class="w-10 h-10 rounded-xl bg-accent-50 dark:bg-accent-500/15 text-accent-700 dark:text-accent-400 grid place-items-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </span>
+            <span class="min-w-0">
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub</span>
+              <span class="block text-sm font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 truncate">vinayxkharwar-blip</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      &copy; <span id="year"></span> Vinay Kharwar. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Back-to-top button -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-accent-600 hover:bg-accent-700 dark:bg-accent-500 dark:hover:bg-accent-400 text-white dark:text-slate-950 shadow-lg grid place-items-center opacity-0 pointer-events-none translate-y-3 transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-accent-600"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var root = document.documentElement;
+      var yearEl = document.getElementById('year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      /* 0. Navbar Logo Image Fallback to "VK" */
+      var logoImg = document.getElementById('nav-logo-img');
+      var logoFallback = document.getElementById('nav-logo-fallback');
+      function showLogoFallback() {
+        if (logoImg) logoImg.classList.add('hidden');
+        if (logoFallback) logoFallback.classList.remove('hidden');
+      }
+      if (logoImg) {
+        logoImg.addEventListener('error', showLogoFallback);
+        if (logoImg.complete && logoImg.naturalWidth === 0) {
+          showLogoFallback();
+        }
+      }
+
+      /* 1. Dark / Light Mode Toggle with localStorage */
+      var themeBtn = document.getElementById('theme-toggle');
+      var sunIcon = document.getElementById('icon-sun');
+      var moonIcon = document.getElementById('icon-moon');
+
+      function syncThemeUI(isDark) {
+        root.classList.toggle('dark', isDark);
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        sunIcon.classList.toggle('hidden', !isDark);
+        moonIcon.classList.toggle('hidden', isDark);
+      }
+
+      syncThemeUI(root.classList.contains('dark'));
+
+      themeBtn.addEventListener('click', function () {
+        var nextDark = !root.classList.contains('dark');
+        syncThemeUI(nextDark);
+        try {
+          localStorage.setItem('vk-theme', nextDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+
+      var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      if (colorSchemeQuery && colorSchemeQuery.addEventListener) {
+        colorSchemeQuery.addEventListener('change', function (e) {
+          try {
+            if (!localStorage.getItem('vk-theme')) {
+              syncThemeUI(e.matches);
+            }
+          } catch (err) {
+            syncThemeUI(e.matches);
+          }
+        });
+      }
+
+      /* 2. Mobile Hamburger Menu */
+      var menuBtn = document.getElementById('menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      var iconMenu = document.getElementById('icon-menu');
+      var iconClose = document.getElementById('icon-close');
+      var mobileLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-nav-link'));
+
+      function setMenuOpen(open) {
+        mobileNav.classList.toggle('hidden', !open);
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setMenuOpen(mobileNav.classList.contains('hidden'));
+      });
+
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !mobileNav.classList.contains('hidden')) {
+          setMenuOpen(false);
+          menuBtn.focus();
+        }
+      });
+
+      /* 3. Hero Typing Animation */
+      var roles = [
+        'Full Stack Developer',
+        'AI Application Builder',
+        'IT Engineering Student'
+      ];
+      var typedEl = document.getElementById('typed-role');
+
+      if (typedEl && !prefersReducedMotion) {
+        var roleIndex = 0;
+        var charIndex = roles[0].length;
+        var deleting = true;
+
+        function tickTyping() {
+          var current = roles[roleIndex];
+          var delay = 90;
+
+          if (deleting) {
+            charIndex--;
+            typedEl.textContent = current.slice(0, charIndex);
+            delay = 45;
+            if (charIndex === 0) {
+              deleting = false;
+              roleIndex = (roleIndex + 1) % roles.length;
+              delay = 350;
+            }
+          } else {
+            charIndex++;
+            typedEl.textContent = current.slice(0, charIndex);
+            delay = 75;
+            if (charIndex === current.length) {
+              deleting = true;
+              delay = 1800;
+            }
+          }
+
+          window.setTimeout(tickTyping, delay);
+        }
+
+        window.setTimeout(tickTyping, 1600);
+      }
+
+      /* 4. Active Section Highlighting in Sticky Navbar */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-link]'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+      var activeClasses = ['text-accent-600', 'dark:text-accent-400', 'bg-accent-50', 'dark:bg-accent-500/10'];
+      var inactiveClasses = ['text-slate-600', 'dark:text-slate-300'];
+
+      function setActiveNav(id) {
+        navLinks.forEach(function (link) {
+          var isMatch = link.getAttribute('href') === '#' + id;
+          activeClasses.forEach(function (cls) {
+            link.classList.toggle(cls, isMatch);
+          });
+          inactiveClasses.forEach(function (cls) {
+            link.classList.toggle(cls, !isMatch);
+          });
+        });
+      }
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var navObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActiveNav(entry.target.getAttribute('id'));
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+
+        sections.forEach(function (sec) {
+          navObserver.observe(sec);
+        });
+      }
+
+      /* 5. Scroll-Reveal Animations */
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      } else {
+        var revealObserver = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      }
+
+      /* 6. Project Filter Buttons */
+      var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+      var projectCards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+      var btnActiveCls = ['bg-accent-600', 'text-white', 'dark:bg-accent-500', 'dark:text-slate-950'];
+      var btnInactiveCls = ['border', 'border-slate-200', 'dark:border-slate-700', 'bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200'];
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            var isCurrent = b === btn;
+            b.setAttribute('aria-pressed', String(isCurrent));
+            btnActiveCls.forEach(function (c) { b.classList.toggle(c, isCurrent); });
+            btnInactiveCls.forEach(function (c) { b.classList.toggle(c, !isCurrent); });
+          });
+
+          projectCards.forEach(function (card) {
+            var cats = (card.getAttribute('data-categories') || '').split(' ');
+            var show = selected === 'all' || cats.indexOf(selected) !== -1;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      /* 7. Back-to-Top Button */
+      var backToTopBtn = document.getElementById('back-to-top');
+      function updateBackToTop() {
+        var visible = window.scrollY > 360;
+        backToTopBtn.classList.toggle('opacity-0', !visible);
+        backToTopBtn.classList.toggle('pointer-events-none', !visible);
+        backToTopBtn.classList.toggle('translate-y-3', !visible);
+      }
+
+      window.addEventListener('scroll', updateBackToTop, { passive: true });
+      updateBackToTop();
+
+      backToTopBtn.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+      });
+
+      /* 8. Copy-to-Clipboard Email Button */
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      var copyStatus = document.getElementById('copy-email-status');
+      var copyTimer = null;
+
+      function showCopyFeedback(msg) {
+        if (copyTimer) {
+          window.clearTimeout(copyTimer);
+        }
+        copyLabel.textContent = 'Copied!';
+        copyStatus.textContent = msg;
+        copyTimer = window.setTimeout(function () {
+          copyLabel.textContent = 'Copy email';
+          copyStatus.textContent = '';
+        }, 2200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              function () {
+                showCopyFeedback('Copied to clipboard');
+              },
+              function () {
+                fallbackCopy(email);
+              }
+            );
+          } else {
+            fallbackCopy(email);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'absolute';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showCopyFeedback('Copied to clipboard');
+        } catch (e) {
+          copyStatus.textContent = 'Copy unavailable';
+        }
+        document.body.removeChild(temp);
+      }
+    })();
+  </script>
+</body>
+</html>
